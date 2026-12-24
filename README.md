@@ -49,6 +49,23 @@ SoftAP.
 En cada PC Windows nueva hay que activar compartir una vez; después queda
 guardado. Ese permiso es de Windows y no se puede saltar desde la placa.
 
+## Perfiles desde el teléfono
+
+Conecta el teléfono al Wi-Fi de la ESP32 y abre `http://192.168.50.1`.
+La página permite elegir entre dos perfiles y recuerda la selección después
+de reiniciar:
+
+- **Windows:** muestra los pasos para compartir Ethernet con el adaptador
+  RNDIS de la ESP32.
+- **Mac o Linux:** muestra los requisitos y pasos generales para compartir
+  la conexión por una interfaz USB.
+
+El selector guarda una guía, no cambia el tipo de USB ni configura el
+ordenador. El firmware publicado está configurado para RNDIS y probado en
+Windows; para Mac o Linux hace falta compilar y validar un modo USB compatible
+(por ejemplo ECM o NCM). La página tampoco puede conceder permisos ni activar
+el uso compartido del ordenador.
+
 ## Si deja de haber internet
 
 - Si la PC entra en suspensión, corta el USB y el punto WiFi se cae.

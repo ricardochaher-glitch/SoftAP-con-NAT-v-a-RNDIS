@@ -31,6 +31,7 @@
 #include "lwip/netif.h"
 #include "lwip/pbuf.h"
 #include "dhcpserver/dhcpserver.h"
+#include "web_portal.h"
 #include "tinyusb.h"
 #include "tinyusb_default_config.h"
 #include "tinyusb_net.h"
@@ -465,6 +466,9 @@ void app_main(void)
                                                ip_event_handler, NULL));
 
     wifi_ap_init();
+    if (s_ap_iniciado) {
+        ESP_ERROR_CHECK(web_portal_start());
+    }
     usb_wan_init();
     ESP_LOGI(TAG, "Esperando IP por USB (activa ICS/Compartir en la PC)");
 }
